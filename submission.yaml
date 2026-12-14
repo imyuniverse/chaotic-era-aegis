@@ -1,0 +1,15 @@
+name: chaotic-era-aegis
+model_api: google-cloud/gemini-4-argon
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  AEGIS_MAX_FIX_ROUNDS: "2"
+  AEGIS_ENABLE_RECON: "true"
+  AEGIS_ENABLE_VISION: "true"
+  AEGIS_ENABLE_OPTIMIZER: "true"
+  AEGIS_ENABLE_PE_AUDIT: "true"
+  AEGIS_ENABLE_PARALLEL_TOOLS: "true"
+  AEGIS_LOG_TELEMETRY: "true"
+  AEGIS_REDACT_LOGS: "true"
